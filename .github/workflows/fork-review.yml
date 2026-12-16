@@ -1,0 +1,16 @@
+name: Organization fork self-review proof
+
+on:
+  fork:
+
+jobs:
+  protected-deployment:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Harmless proof marker
+        run: |
+          echo "organization_fork_self_review_proof"
+          echo "actor=${{ github.actor }}"
+          echo "triggering_actor=${{ github.triggering_actor }}"
+          echo "fork_owner=${{ github.event.forkee.owner.login }}"
